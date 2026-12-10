@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
+const fs = require('fs');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
 const sanitize = require('express-mongo-sanitize');
@@ -39,8 +40,12 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Server error' });
 });
 
-if (process.env.NODE_ENV === 'production') {
-  const dist = path.join(__dirname, '../client/dist');
+const dist = path.join(__dirname, '../client/dist');
+if (
+  process.env.NODE_ENV !== 'development' &&
+  process.env.NODE_ENV !== 'test' &&
+  fs.existsSync(path.join(dist, 'index.html'))
+) {
   app.use(express.static(dist));
   app.get('*', (_, res) => res.sendFile(path.join(dist, 'index.html')));
 }
