@@ -314,4 +314,10 @@ describe('Phase 1 Backend API', () => {
     });
     await expect(doc.validate()).resolves.toBeUndefined();
   });
+
+  it('returns 200 from /api/health', async () => {
+    const res = await request(app).get('/api/health');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ ok: true, db: 'disconnected' });
+  });
 });

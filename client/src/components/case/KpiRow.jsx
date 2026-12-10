@@ -19,7 +19,7 @@ export default function KpiRow({ items, centered = false, accent }) {
           >
             <div
               className={`font-bold leading-tight ${
-                centered ? 'text-2xl sm:text-[32px]' : 'text-2xl sm:text-[34px]'
+                centered ? 'text-xl min-[560px]:text-2xl sm:text-[32px]' : 'text-xl min-[560px]:text-2xl sm:text-[34px]'
               } ${TONES[tone] || TONES.navy}`}
             >
               {item.value}

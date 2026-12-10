@@ -124,8 +124,8 @@ export default function Dashboard() {
             {projects.map((p, idx) => (
               <div key={p._id} className="p-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex flex-col gap-1">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="flex shrink-0 flex-col gap-1">
                       <button
                         type="button"
                         disabled={idx === 0}
@@ -149,16 +149,16 @@ export default function Dashboard() {
                       <img
                         src={p.cover}
                         alt={p.coverAlt || p.title}
-                        className="h-14 w-20 rounded-lg border border-line object-cover"
+                        className="h-14 w-20 shrink-0 rounded-lg border border-line object-cover"
                       />
                     ) : (
-                      <div className="flex h-14 w-20 items-center justify-center rounded-lg border border-line bg-accent-soft text-[10px] font-medium text-accent">
+                      <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg border border-line bg-accent-soft text-[10px] font-medium text-accent">
                         Bar Chart
                       </div>
                     )}
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="font-medium text-ink">{p.title}</div>
-                      <div className="text-xs text-muted">{p.summary}</div>
+                      <div className="line-clamp-2 text-xs text-muted">{p.summary}</div>
                     </div>
                   </div>
 

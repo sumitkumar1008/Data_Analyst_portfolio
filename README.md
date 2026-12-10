@@ -108,6 +108,7 @@ This app serves both the Express API and the built React app (`client/dist`) fro
 2. Create a new **Web Service** on Render connected to your repository:
    - **Build Command:** `npm run build`
    - **Start Command:** `npm start`
+   - **Health Check Path:** `/api/health`
 3. Add these **Environment Variables** in Render:
    - `NODE_ENV=production`
    - `MONGO_URI`

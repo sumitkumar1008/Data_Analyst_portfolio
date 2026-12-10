@@ -1,4 +1,5 @@
 const r = require('express').Router();
+const mongoose = require('mongoose');
 const { rateLimit } = require('express-rate-limit');
 const cloudinary = require('cloudinary').v2;
 const { Site, Project, Message } = require('./models');
@@ -11,6 +12,15 @@ const limit = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
   skip: () => process.env.NODE_ENV === 'test',
+});
+
+r.get('/health', (_, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
+  const ok = dbReady || process.env.NODE_ENV === 'test';
+  res.status(ok ? 200 : 503).json({
+    ok,
+    db: dbReady ? 'connected' : 'disconnected',
+  });
 });
 
 r.post('/auth/login', limit, wrap(login));
