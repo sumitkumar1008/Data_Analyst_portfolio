@@ -1,6 +1,6 @@
 # Data Analyst Portfolio (MERN)
 
-Full-stack Data Analyst portfolio for **Dhrubajit Debnath**, built with **MongoDB Atlas, Express, React (Vite + Tailwind CSS), and Node.js**, featuring three interactive hardcoded case-study dashboards, dynamic profile/resume/card management via a protected Admin portal, and Cloudinary media storage.
+Full-stack Data Analyst portfolio for **user looking for data analyst role**, built with **MongoDB Atlas, Express, React (Vite + Tailwind CSS), and Node.js**, featuring three interactive hardcoded case-study dashboards, dynamic profile/resume/card management via a protected Admin portal, and Cloudinary media storage.
 
 ---
 
