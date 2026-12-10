@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { caseStudy as d, charts } from '../../data/ecommerceCaseStudy';
+import GallerySection from '../../components/case/GallerySection';
 
 const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -468,6 +469,7 @@ export default function EcommerceCaseStudy() {
       <main className="bg-[#F4F7FA] px-4 py-10">
         <div className="mx-auto max-w-[880px] space-y-5">
           <Header d={d} />
+          <GallerySection slug="ecommerce-analytics-customer-segmentation" title={d.title} />
           <KpiRow items={d.kpis} />
           <Pipeline data={d.pipeline} />
           <Dashboards data={d.dashboards} charts={charts} />

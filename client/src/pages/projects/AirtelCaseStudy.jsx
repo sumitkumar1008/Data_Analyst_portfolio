@@ -8,6 +8,7 @@ import PipelineFlow from '../../components/case/PipelineFlow';
 import InsightCards from '../../components/case/InsightCards';
 import DataTable from '../../components/case/DataTable';
 import ImpactCards from '../../components/case/ImpactCards';
+import GallerySection from '../../components/case/GallerySection';
 import Icon from '../../components/case/Icon';
 
 function MetaLines({ lines }) {
@@ -213,6 +214,7 @@ export default function AirtelCaseStudy() {
       <main className="bg-[#F4F7FA] px-4 py-10">
         <div className="mx-auto max-w-[880px] space-y-5">
           <CaseHeader accent="red" tag={d.tag} title={d.title} subtitle={d.subtitle} />
+          <GallerySection slug="airtel-operations-plan-performance" title={d.title} />
           <MetaLines lines={d.metaLines} />
           <KpiRow items={d.kpis} centered accent="red" />
           <PipelineFlow data={d.pipeline} five accent="red" />

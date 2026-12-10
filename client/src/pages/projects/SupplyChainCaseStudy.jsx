@@ -8,6 +8,7 @@ import PipelineFlow from '../../components/case/PipelineFlow';
 import InsightCards from '../../components/case/InsightCards';
 import DataTable from '../../components/case/DataTable';
 import ImpactCards from '../../components/case/ImpactCards';
+import GallerySection from '../../components/case/GallerySection';
 import Icon from '../../components/case/Icon';
 
 function MetaRow({ items }) {
@@ -174,6 +175,7 @@ export default function SupplyChainCaseStudy() {
       <main className="bg-[#F4F7FA] px-4 py-10">
         <div className="mx-auto max-w-[880px] space-y-5">
           <CaseHeader accent="teal" tag={d.tag} title={d.title} subtitle={d.subtitle} />
+          <GallerySection slug="supply-chain-risk-decision-dashboard" title={d.title} />
           <MetaRow items={d.meta} />
           <KpiRow items={d.kpis} />
           <PipelineFlow data={d.pipeline} accent="teal" />

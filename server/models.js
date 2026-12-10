@@ -21,6 +21,7 @@ const Project = model('Project', new Schema({
   summary: String,
   cover: String,
   coverAlt: String,
+  covers: [{ _id: false, url: String, alt: String }],
   category: String,
   tags: [String],
   status: { type: String, enum: ['draft', 'published'], default: 'draft' },

@@ -232,12 +232,17 @@ describe('Phase 1 Backend API', () => {
     // Updating card fields works, while blocks/slug are ignored
     const updated = await agent.put('/api/admin/projects/p1').send({
       cover: 'https://res.cloudinary.com/demo/image/upload/sample.jpg',
+      covers: [
+        { url: 'https://res.cloudinary.com/demo/image/upload/sample.jpg', alt: 'Slide 1' },
+        { url: 'https://res.cloudinary.com/demo/image/upload/sample2.jpg', alt: 'Slide 2' },
+      ],
       summary: 'Updated card description',
       slug: 'hacked-slug',
       blocks: [{ type: 'text', data: 'hack' }],
     });
     expect(updated.status).toBe(200);
     expect(updated.body.summary).toBe('Updated card description');
+    expect(updated.body.covers).toHaveLength(2);
     expect(updated.body.slug).toBe('churn-analysis');
     expect(db.projects[0].blocks).toHaveLength(1);
 

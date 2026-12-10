@@ -75,7 +75,7 @@ r.get('/projects/:slug', wrap(async (req, res) => {
 r.use('/admin', requireAuth);
 r.get('/admin/projects', wrap(async (_, res) => res.json(await Project.find().sort('order').select('-blocks'))));
 r.put('/admin/projects/:id', wrap(async (req, res) => {
-  const allowed = ['title', 'summary', 'cover', 'coverAlt', 'category', 'tags', 'featured', 'order'];
+  const allowed = ['title', 'summary', 'cover', 'coverAlt', 'covers', 'category', 'tags', 'featured', 'order'];
   const body = {};
   for (const k of allowed) {
     if (req.body && req.body[k] !== undefined) body[k] = req.body[k];
