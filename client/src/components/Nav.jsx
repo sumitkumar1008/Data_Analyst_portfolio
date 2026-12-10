@@ -12,8 +12,8 @@ export default function Nav({ site }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link to="/" className="font-display text-lg font-bold tracking-tight text-ink">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <Link to="/" className="min-w-0 truncate font-display text-lg font-bold tracking-tight text-ink">
           {brand}
         </Link>
 
@@ -33,10 +33,18 @@ export default function Nav({ site }) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-label="Toggle navigation menu"
-          className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink sm:hidden"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          className="inline-flex shrink-0 items-center justify-center rounded-lg border border-line p-2 text-ink transition-colors hover:border-ink sm:hidden"
         >
-          {open ? 'Close' : 'Menu'}
+          {open ? (
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          ) : (
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
         </button>
       </div>
 
